@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0E2233">
 <link rel="apple-touch-icon" href="icone-192.png">
-<title>CultivaTech — Portail Microfinance</title>
+<title>CultivaTech - Portail Microfinance</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
   .licence-finie #periodSelect,.licence-finie #projetSelect{display:none!important}
@@ -378,16 +378,16 @@ var SCOL   = {'\xc9ligible cr\xe9dit':'#36AF3B','\xc0 \xe9valuer':'#D68910','Ins
 
 // ── DONNÉES CRÉDIT ────────────────────────────────────────────────────────────
 var CREDIT_CALENDAR = [
-  {culture:'Mil / Sorgho', icon:'\u{1F33E}', dec:'Avril – Mai',    remb:'Nov – D\xe9c',    duree:8,  taux:12, risque:'Mod\xe9r\xe9',    basePha:75000},
-  {culture:'Ma\xefs',      icon:'\u{1F33D}', dec:'Mars – Avril',   remb:'Oct – Nov',    duree:7,  taux:12, risque:'Mod\xe9r\xe9',    basePha:90000},
-  {culture:'Coton',        icon:'\u{1F33F}', dec:'Avril – Mai',    remb:'D\xe9c – Jan',  duree:9,  taux:10, risque:'Faible (SOFITEX)',basePha:150000},
-  {culture:'Arachide',     icon:'\u{1F95C}', dec:'Mai – Juin',     remb:'Octobre',         duree:5,  taux:14, risque:'Mod\xe9r\xe9',    basePha:80000},
-  {culture:'Mara\xeechage',icon:'\u{1F96C}', dec:'Nov – D\xe9c',   remb:'Mars – Avril', duree:5,  taux:14, risque:'Mod\xe9r\xe9',    basePha:100000},
+  {culture:'Mil / Sorgho', icon:'\u{1F33E}', dec:'Avril - Mai',    remb:'Nov - D\xe9c',    duree:8,  taux:12, risque:'Mod\xe9r\xe9',    basePha:75000},
+  {culture:'Ma\xefs',      icon:'\u{1F33D}', dec:'Mars - Avril',   remb:'Oct - Nov',    duree:7,  taux:12, risque:'Mod\xe9r\xe9',    basePha:90000},
+  {culture:'Coton',        icon:'\u{1F33F}', dec:'Avril - Mai',    remb:'D\xe9c - Jan',  duree:9,  taux:10, risque:'Faible (SOFITEX)',basePha:150000},
+  {culture:'Arachide',     icon:'\u{1F95C}', dec:'Mai - Juin',     remb:'Octobre',         duree:5,  taux:14, risque:'Mod\xe9r\xe9',    basePha:80000},
+  {culture:'Mara\xeechage',icon:'\u{1F96C}', dec:'Nov - D\xe9c',   remb:'Mars - Avril', duree:5,  taux:14, risque:'Mod\xe9r\xe9',    basePha:100000},
   {culture:'S\xe9same',    icon:'\u{1F331}', dec:'Juin',               remb:'Novembre',        duree:5,  taux:13, risque:'Faible',         basePha:70000},
-  {culture:'Haricot',      icon:'\u{1FAD8}', dec:'Juin – Juillet', remb:'Oct – Nov',    duree:4,  taux:15, risque:'\xc9lev\xe9',   basePha:60000}
+  {culture:'Haricot',      icon:'\u{1FAD8}', dec:'Juin - Juillet', remb:'Oct - Nov',    duree:4,  taux:15, risque:'\xc9lev\xe9',   basePha:60000}
 ]
 
-// 22 secteurs — 7 agricoles + 15 non-agricoles
+// 22 secteurs - 7 agricoles + 15 non-agricoles
 var SECTEURS = [
   // Agriculture
   {groupe:'Agriculture',         id:'mil',        name:'Mil / Sorgho',          icon:'\u{1F33E}', type:'agri', taux:12, duree:8,  basePha:75000,    risque:'Mod\xe9r\xe9'},
@@ -421,7 +421,7 @@ var SECTEURS = [
 var TAUX_CUSTOM = {}
 SECTEURS.forEach(function(s){ TAUX_CUSTOM[s.id] = s.taux })
 
-var BCEAO_CAP = 24 // Taux d'usure UEMOA — Art. 6 Loi SFD BCEAO
+var BCEAO_CAP = 24 // Taux d'usure UEMOA - Art. 6 Loi SFD BCEAO
 
 var BFA_CALENDAR = [
   {mois:'Janvier',  soudure:false},{mois:'F\xe9vrier', soudure:false},{mois:'Mars',     soudure:false},
@@ -439,7 +439,7 @@ function renderOverview() {
   var vuln  = (DATA.ong && DATA.ong.diagnostics && DATA.ong.diagnostics.vulnerabilite) || []
   var urgent = vuln.filter(function(v){return v.urgency==='\xc9lev\xe9e'})
 
-  var html = '<div class="page-header"><h2 class="section-title">Vue d\'ensemble</h2><p class="section-sub">Tableau de bord MFI — mis \xe0 jour le '+fmtDate(DATA.last_updated)+'</p></div>'
+  var html = '<div class="page-header"><h2 class="section-title">Vue d\'ensemble</h2><p class="section-sub">Tableau de bord MFI - mis \xe0 jour le '+fmtDate(DATA.last_updated)+'</p></div>'
   if (urgent.length > 0) html += '<div class="warn-banner">&#9888;&#65039; <strong>Risque phytosanitaire :</strong> '+urgent.length+' maladie(s) \xe0 urgence \xe9lev\xe9e d\xe9tect\xe9e(s) sur le terrain ('+urgent.slice(0,2).map(function(v){return v.name}).join(', ')+'). Risque de perte de r\xe9colte \xe0 surveiller dans le portefeuille.</div>'
 
   html += '<div class="kpi-grid">'
@@ -463,10 +463,10 @@ function renderOverview() {
   setMain(html)
   setTimeout(function() {
     var dist = [
-      {l:'0–20', n:users.filter(function(u){return(u.score||0)<=20}).length},
-      {l:'21–40',n:users.filter(function(u){return(u.score||0)>20&&(u.score||0)<=40}).length},
-      {l:'41–60',n:users.filter(function(u){return(u.score||0)>40&&(u.score||0)<=60}).length},
-      {l:'61–80',n:users.filter(function(u){return(u.score||0)>60&&(u.score||0)<=80}).length},
+      {l:'0-20', n:users.filter(function(u){return(u.score||0)<=20}).length},
+      {l:'21-40',n:users.filter(function(u){return(u.score||0)>20&&(u.score||0)<=40}).length},
+      {l:'41-60',n:users.filter(function(u){return(u.score||0)>40&&(u.score||0)<=60}).length},
+      {l:'61-80',n:users.filter(function(u){return(u.score||0)>60&&(u.score||0)<=80}).length},
       {l:'81+',       n:users.filter(function(u){return(u.score||0)>80}).length}
     ]
     mkChart('cMfDist',{type:'bar',data:{labels:dist.map(function(d){return d.l}),datasets:[{label:'Agriculteurs',data:dist.map(function(d){return d.n}),backgroundColor:['#C0392B','#D68910','#F0B429','#36AF3B','#1A5319'],borderRadius:7}]},options:axisOpts({legend:false})})
@@ -485,7 +485,7 @@ function renderCredit() {
   var regList=Object.keys(regSet).sort()
 
   var html = '<div class="page-header"><h2 class="section-title">Pipeline de cr\xe9dit agricole</h2><p class="section-sub">Analyse de solvabilit\xe9 bas\xe9e sur le comportement agricole</p></div>'
-  html += '<div class="conf-banner">&#128274; <strong>Donn\xe9es confidentielles</strong> — R\xe9serv\xe9es \xe0 l\'\xe9valuation interne. Toute divulgation externe est proscrite.</div>'
+  html += '<div class="conf-banner">&#128274; <strong>Donn\xe9es confidentielles</strong> - R\xe9serv\xe9es \xe0 l\'\xe9valuation interne. Toute divulgation externe est proscrite.</div>'
 
   html += '<div class="table-card"><div class="table-head"><span class="table-title">&#127807; Dossiers agriculteurs ('+users.length+')</span><div class="table-actions">'
   html += '<input type="text" class="search-input" id="searchCredit" placeholder="Nom, t\xe9l\xe9phone…" oninput="filterCredit()">'
@@ -514,8 +514,8 @@ function renderCreditTable() {
   currentPage=Math.min(currentPage,pages)
   var slice=filteredRows.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE)
   var body=document.getElementById('creditBody');if(!body)return
-  body.innerHTML=slice.length===0?'<tr><td colspan="8" style="text-align:center;padding:28px;color:var(--muted)">Aucun r\xe9sultat</td></tr>':slice.map(function(u,i){var idx=(currentPage-1)*PAGE_SIZE+i+1;var sc=u.score||0;var bar=Math.min(sc,100);var col=sc>=61?'var(--vert2)':sc>=41?'var(--amber)':'var(--red)';return'<tr><td style="color:var(--muted);font-size:12px">'+idx+'</td><td><strong>'+esc((u.first_name||'')+' '+(u.last_name||''))+'</strong></td><td style="font-family:\'DM Mono\',monospace;font-size:12px">'+esc(u.phone_number||'—')+'</td><td><div class="score-row"><div class="score-bar"><div class="score-fill" style="width:'+bar+'%;background:'+col+'"></div></div><span class="score-num">'+sc+'</span></div></td><td>'+statutBadge(u.statut)+'</td><td style="font-size:12px;color:var(--muted)">'+esc(u.region||'—')+'</td><td style="font-size:12px;color:var(--muted)">'+esc(u.province||'—')+'</td><td style="font-size:12px;color:var(--muted)">'+fmtYear(u.date_inscription)+'</td></tr>'}).join('')
-  var inf=document.getElementById('tblInfo');if(inf)inf.textContent=total+' dossier'+(total>1?'s':'')+' — page '+currentPage+'/'+pages
+  body.innerHTML=slice.length===0?'<tr><td colspan="8" style="text-align:center;padding:28px;color:var(--muted)">Aucun r\xe9sultat</td></tr>':slice.map(function(u,i){var idx=(currentPage-1)*PAGE_SIZE+i+1;var sc=u.score||0;var bar=Math.min(sc,100);var col=sc>=61?'var(--vert2)':sc>=41?'var(--amber)':'var(--red)';return'<tr><td style="color:var(--muted);font-size:12px">'+idx+'</td><td><strong>'+esc((u.first_name||'')+' '+(u.last_name||''))+'</strong></td><td style="font-family:\'DM Mono\',monospace;font-size:12px">'+esc(u.phone_number||'-')+'</td><td><div class="score-row"><div class="score-bar"><div class="score-fill" style="width:'+bar+'%;background:'+col+'"></div></div><span class="score-num">'+sc+'</span></div></td><td>'+statutBadge(u.statut)+'</td><td style="font-size:12px;color:var(--muted)">'+esc(u.region||'-')+'</td><td style="font-size:12px;color:var(--muted)">'+esc(u.province||'-')+'</td><td style="font-size:12px;color:var(--muted)">'+fmtYear(u.date_inscription)+'</td></tr>'}).join('')
+  var inf=document.getElementById('tblInfo');if(inf)inf.textContent=total+' dossier'+(total>1?'s':'')+' - page '+currentPage+'/'+pages
   buildPagination('tblPag',pages,'credit')
 }
 
@@ -539,7 +539,7 @@ function renderRisqueMF() {
   var nRisk  = users.filter(function(u){return u.statut==='Insuffisant'}).length
   var nEval  = users.filter(function(u){return u.statut==='\xc0 \xe9valuer'}).length
 
-  var html = '<div class="page-header"><h2 class="section-title">&#128201; Risque portefeuille</h2><p class="section-sub">Analyse de risque bas\xe9e sur le terrain — aide \xe0 la d\xe9cision cr\xe9dit</p></div>'
+  var html = '<div class="page-header"><h2 class="section-title">&#128201; Risque portefeuille</h2><p class="section-sub">Analyse de risque bas\xe9e sur le terrain - aide \xe0 la d\xe9cision cr\xe9dit</p></div>'
   html += '<div class="kpi-grid" style="grid-template-columns:repeat(5,1fr)">'
   html += kpiCard('kpi-green','&#9989;',nElig,'Dossiers sains')
   html += kpiCard('kpi-amber','&#9203;',nEval,'\xc0 r\xe9\xe9valuer')
@@ -547,8 +547,8 @@ function renderRisqueMF() {
   html += kpiCard(urgHigh.length>=2?'kpi-red':'kpi-amber','&#128300;',urgHigh.length+urgMed.length,'Menaces phyto actives')
   html += kpiCard(mc.soudure?'kpi-amber':'kpi-green','&#128197;',null,mc.soudure?'⚠️ P\xe9riode soudure':'Saison stable')
   html += '</div>'
-  if(mc.soudure) html += '<div class="alerte-strip"><div class="alerte-icon">&#128197;</div><div><div class="alerte-title">P\xe9riode de soudure — Risque de d\xe9faut accru</div><div class="alerte-desc">Les emprunteurs dont les cultures ne sont pas encore r\xe9colt\xe9es sont en tension financi\xe8re. Recommandation : gel des p\xe9nalit\xe9s, r\xe9\xe9chelonnement pr\xe9ventif pour comptes fragiles.</div></div></div>'
-  if(urgHigh.length>0) html += '<div class="alerte-strip"><div class="alerte-icon">&#128300;</div><div><div class="alerte-title">Risque phytosanitaire — Impact potentiel sur remboursements</div><div class="alerte-desc">'+urgHigh.length+' maladie(s) \xe0 urgence \xe9lev\xe9e : '+esc(urgHigh.slice(0,3).map(function(v){return v.name}).join(', '))+'. Identifier les emprunteurs cultivant ces esp\xe8ces et pr\xe9voir des mesures pr\xe9ventives.</div></div></div>'
+  if(mc.soudure) html += '<div class="alerte-strip"><div class="alerte-icon">&#128197;</div><div><div class="alerte-title">P\xe9riode de soudure - Risque de d\xe9faut accru</div><div class="alerte-desc">Les emprunteurs dont les cultures ne sont pas encore r\xe9colt\xe9es sont en tension financi\xe8re. Recommandation : gel des p\xe9nalit\xe9s, r\xe9\xe9chelonnement pr\xe9ventif pour comptes fragiles.</div></div></div>'
+  if(urgHigh.length>0) html += '<div class="alerte-strip"><div class="alerte-icon">&#128300;</div><div><div class="alerte-title">Risque phytosanitaire - Impact potentiel sur remboursements</div><div class="alerte-desc">'+urgHigh.length+' maladie(s) \xe0 urgence \xe9lev\xe9e : '+esc(urgHigh.slice(0,3).map(function(v){return v.name}).join(', '))+'. Identifier les emprunteurs cultivant ces esp\xe8ces et pr\xe9voir des mesures pr\xe9ventives.</div></div></div>'
 
   var regMap={}
   users.forEach(function(u){var r=u.region||'Non renseign\xe9e';if(!regMap[r])regMap[r]={total:0,elig:0,risk:0,eval:0,scores:[]};regMap[r].total++;regMap[r].scores.push(u.score||0);if(u.statut==='\xc9ligible cr\xe9dit')regMap[r].elig++;else if(u.statut==='Insuffisant')regMap[r].risk++;else regMap[r].eval++})
@@ -557,13 +557,13 @@ function renderRisqueMF() {
   var SCCOL={critique:'b-red',eleve:'b-amber',modere:'b-gray'}
   var regList=Object.entries(regMap).sort(function(a,b){return b[1].total-a[1].total})
 
-  html += '<div class="subsection-label">Exposition par r\xe9gion — Risque cr\xe9dit crois\xe9 avec donn\xe9es SP/CONASUR</div>'
+  html += '<div class="subsection-label">Exposition par r\xe9gion - Risque cr\xe9dit crois\xe9 avec donn\xe9es SP/CONASUR</div>'
   html += '<div class="table-card" style="margin-bottom:8px"><table><thead><tr><th>R\xe9gion</th><th>Dossiers</th><th>\xc9ligibles</th><th>Risque d\xe9faut</th><th>Score moy.</th><th>Statut s\xe9curitaire</th><th>PDI (SP/CONASUR)</th></tr></thead><tbody>'
   regList.forEach(function(e){
     var r=e[0],d=e[1],secZ=SECU[r],scMoy=d.scores.length?Math.round(d.scores.reduce(function(a,b){return a+b},0)/d.scores.length):0,pRisk=d.total?Math.round(d.risk/d.total*100):0
-    var sb=secZ?'<span class="badge '+SCCOL[secZ.lv]+'">'+esc(secZ.l)+'</span>':'<span style="color:var(--muted)">—</span>'
+    var sb=secZ?'<span class="badge '+SCCOL[secZ.lv]+'">'+esc(secZ.l)+'</span>':'<span style="color:var(--muted)">-</span>'
     var idp=IDPS[r]
-    html+='<tr><td><strong>'+esc(r)+'</strong></td><td style="font-family:\'DM Mono\',monospace">'+d.total+'</td><td><span class="badge b-green">'+d.elig+'</span></td><td><div class="score-row"><div class="score-bar"><div class="score-fill" style="width:'+pRisk+'%;background:var(--red)"></div></div><span class="score-num">'+d.risk+'</span></div></td><td style="font-family:\'DM Mono\',monospace;font-weight:700">'+scMoy+'</td><td>'+sb+'</td><td style="font-size:11px;color:var(--muted)">'+(idp?Number(idp).toLocaleString('fr-FR'):'—')+'</td></tr>'
+    html+='<tr><td><strong>'+esc(r)+'</strong></td><td style="font-family:\'DM Mono\',monospace">'+d.total+'</td><td><span class="badge b-green">'+d.elig+'</span></td><td><div class="score-row"><div class="score-bar"><div class="score-fill" style="width:'+pRisk+'%;background:var(--red)"></div></div><span class="score-num">'+d.risk+'</span></div></td><td style="font-family:\'DM Mono\',monospace;font-weight:700">'+scMoy+'</td><td>'+sb+'</td><td style="font-size:11px;color:var(--muted)">'+(idp?Number(idp).toLocaleString('fr-FR'):'-')+'</td></tr>'
   })
   html += '</tbody></table></div>'
   html += '<div style="font-size:10px;color:var(--muted);padding:6px 10px;margin-bottom:20px">&#128203; Sources : D\xe9cret n&#176;2023-1027/TPMA/CAB (JO du Faso) &amp; SP/CONASUR, Rapport PDI D\xe9c. 2023.</div>'
@@ -572,7 +572,7 @@ function renderRisqueMF() {
   html += '<div class="table-card"><table><thead><tr><th>Culture</th><th>D\xe9caissement optimal</th><th>Remboursement</th><th>Dur\xe9e</th><th>Taux recommand\xe9</th><th>Taux usure BCEAO</th><th>Niveau de risque</th></tr></thead><tbody>'
   CREDIT_CALENDAR.forEach(function(c){
     var months=['Jan','F\xe9v','Mar','Avr','Mai','Juin','Juil','Ao\xfbt','Sep','Oct','Nov','D\xe9c']
-    var isOpen=c.dec.split('–').some(function(m){var idx=months.findIndex(function(x){return m.trim().toLowerCase().startsWith(x.toLowerCase())});return idx===-1?false:idx===mi||idx===(mi+1)%12})
+    var isOpen=c.dec.split('-').some(function(m){var idx=months.findIndex(function(x){return m.trim().toLowerCase().startsWith(x.toLowerCase())});return idx===-1?false:idx===mi||idx===(mi+1)%12})
     html+='<tr style="'+(isOpen?'background:rgba(54,175,59,.04)':'')+'"><td><strong>'+c.icon+' '+esc(c.culture)+'</strong>'+(isOpen?' <span class="badge b-green" style="font-size:9px">Fen\xeatre ouverte</span>':'')+'</td><td style="font-size:12px">'+esc(c.dec)+'</td><td style="font-size:12px">'+esc(c.remb)+'</td><td style="font-family:\'DM Mono\',monospace">'+c.duree+' mois</td><td style="font-family:\'DM Mono\',monospace;color:var(--vert);font-weight:700">'+c.taux+'% / an</td><td style="font-size:11px;font-weight:700;color:var(--red)">24% max.</td><td><span class="badge '+(c.risque.includes('Faible')?'b-green':c.risque.includes('lev')?'b-red':'b-amber')+'">'+esc(c.risque)+'</span></td></tr>'
   })
   html += '</tbody></table></div>'
@@ -600,8 +600,8 @@ function renderSimulateur() {
     rateRows += '<span class="rate-unit">% / an</span>'+cap+'</div>'
   })
 
-  var html = '<div class="page-header"><h2 class="section-title">&#129518; Simulateur de crédit</h2><p class="section-sub">Agriculture et activités génératrices de revenus — 22 secteurs</p></div>'
-  html += '<div class="warn-banner">&#128204; <strong>Saisie libre par l&#39;agent</strong> — L&#39;agent fixe librement le montant accordé et choisit la méthode de calcul. Plafond BCEAO : <strong>24% / an</strong>.</div>'
+  var html = '<div class="page-header"><h2 class="section-title">&#129518; Simulateur de crédit</h2><p class="section-sub">Agriculture et activités génératrices de revenus - 22 secteurs</p></div>'
+  html += '<div class="warn-banner">&#128204; <strong>Saisie libre par l&#39;agent</strong> - L&#39;agent fixe librement le montant accordé et choisit la méthode de calcul. Plafond BCEAO : <strong>24% / an</strong>.</div>'
 
   html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start">'
 
@@ -614,15 +614,15 @@ function renderSimulateur() {
   // Méthode de calcul (libre)
   html += simField('Méthode de calcul',
     '<select id="simMethode" class="filter-select" style="width:100%;padding:11px;font-size:13px" onchange="calcSim()">'
-    + '<option value="degressif">&#128197; Dégressif — intérêts sur solde restant (BCEAO)</option>'
-    + '<option value="flat">&#128203; Flat — intérêts sur capital initial (terrain)</option>'
+    + '<option value="degressif">&#128197; Dégressif - intérêts sur solde restant (BCEAO)</option>'
+    + '<option value="flat">&#128203; Flat - intérêts sur capital initial (terrain)</option>'
     + '</select>')
 
   // Formulaire agricole
   html += '<div id="simFormAgri" style="display:none">'
-  html += simField('Score agricole CultivaTech (0–100)','<input type="range" id="simScore" min="0" max="100" value="60" oninput="calcSim()" style="width:100%;accent-color:var(--vert2)"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)"><span>0 (Insuffisant)</span><span id="simScoreVal" style="font-weight:700;color:var(--vert);font-size:15px">60</span><span>100 (Excellent)</span></div>')
+  html += simField('Score agricole CultivaTech (0-100)','<input type="range" id="simScore" min="0" max="100" value="60" oninput="calcSim()" style="width:100%;accent-color:var(--vert2)"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)"><span>0 (Insuffisant)</span><span id="simScoreVal" style="font-weight:700;color:var(--vert);font-size:15px">60</span><span>100 (Excellent)</span></div>')
   html += simField('Surface cultivée (hectares)','<input type="number" id="simSurface" min="0.5" max="100" step="0.5" value="2" oninput="calcSim()" class="search-input" style="width:100%;padding:10px">')
-  html += '<div id="simMontantIndicatif" style="background:#EBF5EB;border:1px solid #A8D5A8;border-radius:9px;padding:10px 14px;font-size:12px;color:#1B5E20;margin-bottom:14px;display:none">&#128161; Montant indicatif modèle : <strong id="simIndVal">—</strong> FCFA — <em style="font-weight:400;opacity:.75">modifiable ci-dessous</em></div>'
+  html += '<div id="simMontantIndicatif" style="background:#EBF5EB;border:1px solid #A8D5A8;border-radius:9px;padding:10px 14px;font-size:12px;color:#1B5E20;margin-bottom:14px;display:none">&#128161; Montant indicatif modèle : <strong id="simIndVal">-</strong> FCFA - <em style="font-weight:400;opacity:.75">modifiable ci-dessous</em></div>'
   html += simField('Montant accordé par l&#39;agent (FCFA)','<input type="number" id="simMontantFinal" min="5000" step="5000" placeholder="Saisir le montant accordé…" oninput="this.dataset.manual=\'1\';calcSim()" class="search-input" style="width:100%;padding:10px;font-size:14px;font-weight:600">')
   html += simField('Durée du crédit (mois)','<input type="number" id="simDureeAgri" min="1" max="60" value="8" oninput="calcSim()" class="search-input" style="width:100%;padding:10px">')
   html += '</div>'
@@ -636,7 +636,7 @@ function renderSimulateur() {
   // Contexte décisionnel (commun)
   html += '<div style="border-top:1px solid var(--border);padding-top:14px;margin-top:4px">'
   html += '<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Contexte décisionnel</div>'
-  html += simField('Historique de remboursement','<select id="simHisto" class="filter-select" style="width:100%;padding:10px" onchange="calcSim()"><option value="1.25">Excellent — jamais de retard</option><option value="1.0" selected>Bon — quelques retards mineurs</option><option value="0.75">Moyen — retards fréquents</option><option value="0.5">Insuffisant — incidents de paiement</option></select>')
+  html += simField('Historique de remboursement','<select id="simHisto" class="filter-select" style="width:100%;padding:10px" onchange="calcSim()"><option value="1.25">Excellent - jamais de retard</option><option value="1.0" selected>Bon - quelques retards mineurs</option><option value="0.75">Moyen - retards fréquents</option><option value="0.5">Insuffisant - incidents de paiement</option></select>')
   html += simField('Région (risque sécuritaire)','<select id="simRegion" class="filter-select" style="width:100%;padding:10px" onchange="calcSim()"><option value="1.0">Zone stable</option><option value="0.9">Centre-Nord (surveillance)</option><option value="0.75">Nord • Boucle du Mouhoun • Centre-Est • Sud-Ouest</option><option value="0.6">Sahel • Est (zone critique)</option></select>')
   html += '</div>'
   html += '</div>' // end chart-card
@@ -706,9 +706,9 @@ function onSecteurChange() {
   var info = document.getElementById('simTypeInfo')
   if (info) {
     if (isAgri) {
-      info.innerHTML = '<div class="info-banner" style="font-size:12px;margin-bottom:0">&#127807; <strong>Secteur agricole</strong> — Le modèle suggère un montant indicatif (score × surface). L&#39;agent fixe librement le montant final. Taux actuel : <strong>'+TAUX_CUSTOM[id]+'% / an</strong></div>'
+      info.innerHTML = '<div class="info-banner" style="font-size:12px;margin-bottom:0">&#127807; <strong>Secteur agricole</strong> - Le modèle suggère un montant indicatif (score × surface). L&#39;agent fixe librement le montant final. Taux actuel : <strong>'+TAUX_CUSTOM[id]+'% / an</strong></div>'
     } else {
-      info.innerHTML = '<div style="background:#EEF4FF;border:1px solid #BBCEF8;border-radius:10px;padding:10px 14px;font-size:12px;color:#1a3a6e"><strong>&#127981; Activité non agricole</strong> — '+esc(sec.desc||'')+'<br>L&#39;agent saisit librement le montant accordé. Plafond secteur : <strong>'+Number(sec.plafond).toLocaleString('fr-FR')+' FCFA</strong>. Taux actuel : <strong>'+TAUX_CUSTOM[id]+'% / an</strong></div>'
+      info.innerHTML = '<div style="background:#EEF4FF;border:1px solid #BBCEF8;border-radius:10px;padding:10px 14px;font-size:12px;color:#1a3a6e"><strong>&#127981; Activité non agricole</strong> - '+esc(sec.desc||'')+'<br>L&#39;agent saisit librement le montant accordé. Plafond secteur : <strong>'+Number(sec.plafond).toLocaleString('fr-FR')+' FCFA</strong>. Taux actuel : <strong>'+TAUX_CUSTOM[id]+'% / an</strong></div>'
     }
   }
   calcSim()
@@ -740,8 +740,8 @@ function calcSim() {
 
   // Mise à jour info taux en temps réel
   var info = document.getElementById('simTypeInfo')
-  if (info && isAgri) info.innerHTML = '<div class="info-banner" style="font-size:12px;margin-bottom:0">&#127807; <strong>Secteur agricole</strong> — Montant indicatif basé sur score × surface. L&#39;agent fixe le montant final. Taux actuel : <strong>'+taux+'% / an</strong></div>'
-  else if (info && !isAgri) info.innerHTML = '<div style="background:#EEF4FF;border:1px solid #BBCEF8;border-radius:10px;padding:10px 14px;font-size:12px;color:#1a3a6e"><strong>&#127981; Activité non agricole</strong> — '+esc(sec.desc||'')+'<br>Montant saisi librement par l&#39;agent. Plafond : <strong>'+Number(sec.plafond).toLocaleString('fr-FR')+' FCFA</strong>. Taux actuel : <strong>'+taux+'% / an</strong></div>'
+  if (info && isAgri) info.innerHTML = '<div class="info-banner" style="font-size:12px;margin-bottom:0">&#127807; <strong>Secteur agricole</strong> - Montant indicatif basé sur score × surface. L&#39;agent fixe le montant final. Taux actuel : <strong>'+taux+'% / an</strong></div>'
+  else if (info && !isAgri) info.innerHTML = '<div style="background:#EEF4FF;border:1px solid #BBCEF8;border-radius:10px;padding:10px 14px;font-size:12px;color:#1a3a6e"><strong>&#127981; Activité non agricole</strong> - '+esc(sec.desc||'')+'<br>Montant saisi librement par l&#39;agent. Plafond : <strong>'+Number(sec.plafond).toLocaleString('fr-FR')+' FCFA</strong>. Taux actuel : <strong>'+taux+'% / an</strong></div>'
 
   var montant, duree, eligible=true, eligPartiel=false
 
@@ -753,7 +753,7 @@ function calcSim() {
     eligPartiel = score >= 41 && score < 61
     if (!eligible && !eligPartiel) {
       rc.innerHTML='<div style="background:#FDECEA;border-radius:10px;padding:16px"><strong style="color:#922B21">&#10060; Score insuffisant ('+score+'/100)</strong><br><span style="font-size:12px;color:#922B21;margin-top:6px;display:block">Score minimum requis : 41/100. Recommander un programme de renforcement avant réévaluation dans 6 mois.</span></div>'
-      if(pc) pc.innerHTML='<div style="text-align:center;padding:20px;color:var(--muted);">&#8212;</div>'
+      if(pc) pc.innerHTML='<div style="text-align:center;padding:20px;color:var(--muted);">-</div>'
       return
     }
     // Montant indicatif (suggestion modèle)
@@ -776,7 +776,7 @@ function calcSim() {
 
   if (!montant || montant <= 0) {
     rc.innerHTML='<div style="background:#FFF3E0;border-radius:10px;padding:14px;font-size:13px;color:#7D4E00">&#9888; Saisir un montant accordé pour lancer la simulation.</div>'
-    if(pc) pc.innerHTML='<div style="text-align:center;padding:20px;color:var(--muted);">&#8212;</div>'
+    if(pc) pc.innerHTML='<div style="text-align:center;padding:20px;color:var(--muted);">-</div>'
     return
   }
 
@@ -810,22 +810,22 @@ function calcSim() {
   if (methode==='flat' && teg>0) {
     var overCap = teg > BCEAO_CAP
     tegHtml = '<div style="background:'+(overCap?'#FDECEA':'#FFF8E1')+';border:1px solid '+(overCap?'#F5C6C6':'#FFD54F')+';border-radius:8px;padding:9px 13px;margin-bottom:12px;font-size:12px;color:'+(overCap?'#922B21':'#7D6608')+'">'
-      + (overCap?'&#9888;&#65039; <strong>TEG réel : '+teg+'% / an — DÉPASSE LE PLAFOND BCEAO (24%)</strong>':'&#8505;&#65039; TEG réel : <strong>'+teg+'% / an</strong> — supérieur au taux nominal ('+taux+'%) en méthode flat')
+      + (overCap?'&#9888;&#65039; <strong>TEG réel : '+teg+'% / an - DÉPASSE LE PLAFOND BCEAO (24%)</strong>':'&#8505;&#65039; TEG réel : <strong>'+teg+'% / an</strong> - supérieur au taux nominal ('+taux+'%) en méthode flat')
       + '</div>'
   }
 
   var statusHtml = ''
   if (isAgri) {
     statusHtml = eligible
-      ? '<div style="background:#E8F5E9;border-radius:10px;padding:10px 14px;margin-bottom:14px"><strong style="color:#1B5E20">&#9989; ÉLIGIBLE — score '+(document.getElementById('simScore')||{value:60}).value+'/100</strong></div>'
-      : '<div style="background:#FFF8E1;border-radius:10px;padding:10px 14px;margin-bottom:14px"><strong style="color:#7D6608">&#9888; ÉLIGIBLE PARTIEL — accord conditionnel</strong><br><span style="font-size:11px;color:#7D6608">Suivi renforcé recommandé — montant à valider</span></div>'
+      ? '<div style="background:#E8F5E9;border-radius:10px;padding:10px 14px;margin-bottom:14px"><strong style="color:#1B5E20">&#9989; ÉLIGIBLE - score '+(document.getElementById('simScore')||{value:60}).value+'/100</strong></div>'
+      : '<div style="background:#FFF8E1;border-radius:10px;padding:10px 14px;margin-bottom:14px"><strong style="color:#7D6608">&#9888; ÉLIGIBLE PARTIEL - accord conditionnel</strong><br><span style="font-size:11px;color:#7D6608">Suivi renforcé recommandé - montant à valider</span></div>'
   } else {
-    statusHtml = '<div style="background:#E3F2FD;border-radius:10px;padding:10px 14px;margin-bottom:14px"><strong style="color:#0D47A1">&#128309; ANALYSE COMPLÉTÉE — montant saisi par l&#39;agent</strong></div>'
+    statusHtml = '<div style="background:#E3F2FD;border-radius:10px;padding:10px 14px;margin-bottom:14px"><strong style="color:#0D47A1">&#128309; ANALYSE COMPLÉTÉE - montant saisi par l&#39;agent</strong></div>'
   }
 
   rc.innerHTML = statusHtml + tegHtml
     + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">'
-    + '<div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center"><div style="font-size:11px;color:var(--muted);margin-bottom:5px">Montant accordé</div><div class="sim-montant">'+Number(montant).toLocaleString('fr-FR')+'</div><div style="font-size:10px;color:var(--muted);margin-top:4px">FCFA — '+duree+' mois</div></div>'
+    + '<div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center"><div style="font-size:11px;color:var(--muted);margin-bottom:5px">Montant accordé</div><div class="sim-montant">'+Number(montant).toLocaleString('fr-FR')+'</div><div style="font-size:10px;color:var(--muted);margin-top:4px">FCFA - '+duree+' mois</div></div>'
     + '<div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center"><div style="font-size:11px;color:var(--muted);margin-bottom:5px">Mensualité</div><div class="sim-mensualite">'+Number(mensualite).toLocaleString('fr-FR')+'</div><div style="font-size:10px;color:var(--muted);margin-top:4px">FCFA / mois</div></div>'
     + '</div>'
     + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;text-align:center;padding-top:12px;border-top:1px solid var(--border)">'
@@ -891,18 +891,18 @@ function logout() {
 }
 
 // ── UTILS ─────────────────────────────────────────────────────────────────────
-function fmtN(n)      { return n!=null?Number(n).toLocaleString('fr-FR'):'—' }
-function fmtDate(iso) { return iso?new Date(iso).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'—' }
-function fmtYear(iso) { return iso?new Date(iso).getFullYear():'—' }
+function fmtN(n)      { return n!=null?Number(n).toLocaleString('fr-FR'):'-' }
+function fmtDate(iso) { return iso?new Date(iso).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'-' }
+function fmtYear(iso) { return iso?new Date(iso).getFullYear():'-' }
 function esc(s)       { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
 function kpiCard(cls,icon,val,label,suffix) {
-  var display=(val===null||val===undefined||val===''||val===0&&label.includes('Score'))?'—':fmtN(val)+(suffix||'')
+  var display=(val===null||val===undefined||val===''||val===0&&label.includes('Score'))?'-':fmtN(val)+(suffix||'')
   if(val===0&&!label.includes('Score'))display='0'
   return '<div class="kpi-card '+(cls||'')+'"><div class="kpi-icon">'+icon+'</div><div class="kpi-value">'+display+'</div><div class="kpi-label">'+label+'</div></div>'
 }
 function statutBadge(s) { var m={'\xc9ligible cr\xe9dit':'b-green','\xc0 \xe9valuer':'b-amber','Insuffisant':'b-red'}; return '<span class="badge '+(m[s]||'b-gray')+'">'+esc(s||'Non \xe9valu\xe9')+'</span>' }
 
-// ════ RAPPORT PDF — bilan pour le renouvellement du contrat ════════════════════
+// ════ RAPPORT PDF - bilan pour le renouvellement du contrat ════════════════════
 function generateReport() {
   if (!DATA || !DATA.microfinance) { alert('Chargez d\'abord les donn\xe9es.'); return }
   var mf    = DATA.microfinance
@@ -918,14 +918,14 @@ function generateReport() {
   var byRegion = {}
   users.forEach(function(u){ var r=u.region||'Non renseign\xe9e'; byRegion[r]=(byRegion[r]||0)+1 })
 
-  var h = '<h1>&#127793; CultivaTech — Rapport Microfinance</h1>'
+  var h = '<h1>&#127793; CultivaTech - Rapport Microfinance</h1>'
   h += '<div class="r-sub">'+esc(USER.organization||USER.name||'Microfinance partenaire')+'</div>'
   h += '<div class="r-sub">G\xe9n\xe9r\xe9 le '+now.toLocaleDateString('fr-FR',{dateStyle:'long'})+'</div>'
 
   h += '<h2>Indicateurs cl\xe9s</h2><div class="r-kpis">'
   h += '<div class="r-kpi"><b>'+(stats.total||0)+'</b><span>Dossiers \xe9valu\xe9s</span></div>'
   h += '<div class="r-kpi"><b>'+(stats.eligible||0)+'</b><span>\xc9ligibles cr\xe9dit</span></div>'
-  h += '<div class="r-kpi"><b>'+(stats.score_moyen||'—')+'</b><span>Score agricole moyen</span></div>'
+  h += '<div class="r-kpi"><b>'+(stats.score_moyen||'-')+'</b><span>Score agricole moyen</span></div>'
   h += '<div class="r-kpi"><b>'+taux+'%</b><span>Taux d\'\xe9ligibilit\xe9</span></div>'
   h += '</div>'
 
@@ -955,7 +955,7 @@ function generateReport() {
     h += '<h2>Meilleurs profils \xe9ligibles</h2><table><tr><th>Agriculteur</th><th>Score</th><th>R\xe9gion</th><th>Province</th></tr>'
     elig.forEach(function(u){
       var nom = ((u.first_name||'')+' '+(u.last_name||'')).trim() || 'Agriculteur'
-      h += '<tr><td>'+esc(nom)+'</td><td>'+(u.score||0)+'</td><td>'+esc(u.region||'—')+'</td><td>'+esc(u.province||'—')+'</td></tr>'
+      h += '<tr><td>'+esc(nom)+'</td><td>'+(u.score||0)+'</td><td>'+esc(u.region||'-')+'</td><td>'+esc(u.province||'-')+'</td></tr>'
     })
     h += '</table>'
   }
