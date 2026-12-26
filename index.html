@@ -3,9 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0E2233">
+<link rel="apple-touch-icon" href="icone-192.png">
 <title>CultivaTech — Portail Microfinance</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
+  .licence-finie #periodSelect,.licence-finie #projetSelect{display:none!important}
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
   :root{
     --blue:#1B4F72;--blue2:#2E86C1;--blue-pale:#D4E6F1;--blue-bg:#F4F8FB;
@@ -218,11 +222,13 @@
         <button class="refresh-btn" onclick="fetchAndRender()">&#8635;</button>
       </div>
     </header>
+    <div id="licenceBandeau" role="status" hidden></div>
     <main class="content" id="mainContent"><div class="loading"><div class="spinner"></div><div>Chargement&#8230;</div></div></main>
   </div>
 </div>
 </div>
 
+<script src="cultivatech-app.js"></script>
 <script>
 var FUNCTIONS_URL = 'https://vyqhzagajlbosikzfnit.supabase.co/functions/v1'
 var TOKEN        = sessionStorage.getItem('mfi_token')
@@ -326,11 +332,16 @@ async function fetchAndRender() {
   try {
     var res = await fetch(FUNCTIONS_URL + '/get-partner-stats', { headers:{'Authorization':'Bearer '+TOKEN} })
     if (res.status === 401) { logout(); return }
-    if (!res.ok) throw new Error('HTTP ' + res.status)
+    if (!res.ok) {
+      var err = await res.json().catch(function(){ return {} })
+      afficherLicence(err.licence)
+      throw new Error(err.error || 'HTTP ' + res.status)
+    }
     DATA = await res.json()
+    afficherLicence(DATA.licence)
     killCharts(); renderCurrentTab()
   } catch (e) {
-    setMain('<div class="empty-state"><div class="empty-icon">&#9888;&#65039;</div><div style="margin-bottom:14px">Impossible de charger les donn\xe9es.<br><small style="color:var(--muted)">'+e.message+'</small></div><button onclick="fetchAndRender()" class="btn-outline" style="margin:0 auto">&#8634; R\xe9essayer</button></div>')
+    setMain('<div class="empty-state"><div class="empty-icon">&#9888;&#65039;</div><div style="margin-bottom:14px">Impossible de charger les donn\xe9es.<br><small style="color:var(--muted)">'+esc(e.message)+'</small></div><button onclick="fetchAndRender()" class="btn-outline" style="margin:0 auto">&#8634; R\xe9essayer</button></div>')
   }
 }
 
@@ -872,6 +883,7 @@ function addPageBtn(container,label,page,active,ctx) {
 function logout() {
   sessionStorage.removeItem('mfi_token');sessionStorage.removeItem('mfi_user')
   TOKEN=null;USER=null;DATA=null;killCharts()
+  afficherLicence(null)
   document.getElementById('loginScreen').style.display='flex'
   document.getElementById('app').style.display='none'
   document.getElementById('username').value='';document.getElementById('password').value=''
