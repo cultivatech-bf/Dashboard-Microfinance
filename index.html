@@ -631,7 +631,6 @@ function renderSimulateur() {
   html += '<div style="border-top:1px solid var(--border);padding-top:14px;margin-top:4px">'
   html += '<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Contexte décisionnel</div>'
   html += simField('Historique de remboursement','<select id="simHisto" class="filter-select" style="width:100%;padding:10px" onchange="calcSim()"><option value="1.25">Excellent - jamais de retard</option><option value="1.0" selected>Bon - quelques retards mineurs</option><option value="0.75">Moyen - retards fréquents</option><option value="0.5">Insuffisant - incidents de paiement</option></select>')
-  html += simField('Région (risque sécuritaire)','<select id="simRegion" class="filter-select" style="width:100%;padding:10px" onchange="calcSim()"><option value="1.0">Zone stable</option><option value="0.9">Centre-Nord (surveillance)</option><option value="0.75">Nord • Boucle du Mouhoun • Centre-Est • Sud-Ouest</option><option value="0.6">Sahel • Est (zone critique)</option></select>')
   html += '</div>'
   html += '</div>' // end chart-card
 
@@ -726,7 +725,6 @@ function calcSim() {
   var isAgri  = sec.type === 'agri'
   var methode = (document.getElementById('simMethode')||{value:'degressif'}).value
   var histo   = parseFloat((document.getElementById('simHisto')||{value:1}).value)||1
-  var regM    = parseFloat((document.getElementById('simRegion')||{value:1}).value)||1
   var taux    = Math.min(TAUX_CUSTOM[secId]||sec.taux, BCEAO_CAP)
   var rc      = document.getElementById('simResultContent')
   var pc      = document.getElementById('simPlanContent')
@@ -752,7 +750,7 @@ function calcSim() {
     }
     // Montant indicatif (suggestion modèle)
     var scoreMulti = 0.4 + (score/100)*0.9
-    var indicatif  = Math.round(sec.basePha * surface * scoreMulti * histo * regM / 5000)*5000
+    var indicatif  = Math.round(sec.basePha * surface * scoreMulti * histo / 5000)*5000
     // Afficher la suggestion
     var indDiv = document.getElementById('simMontantIndicatif')
     var indVal = document.getElementById('simIndVal')
