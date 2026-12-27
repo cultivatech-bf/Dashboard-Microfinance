@@ -552,21 +552,15 @@ function renderRisqueMF() {
 
   var regMap={}
   users.forEach(function(u){var r=u.region||'Non renseign\xe9e';if(!regMap[r])regMap[r]={total:0,elig:0,risk:0,eval:0,scores:[]};regMap[r].total++;regMap[r].scores.push(u.score||0);if(u.statut==='\xc9ligible cr\xe9dit')regMap[r].elig++;else if(u.statut==='Insuffisant')regMap[r].risk++;else regMap[r].eval++})
-  var SECU={'Sahel':{lv:'critique',l:'\xc9tat d\'urgence'},'Est':{lv:'critique',l:'\xc9tat d\'urgence'},'Nord':{lv:'eleve',l:'\xc9tat d\'urgence partiel'},'Boucle du Mouhoun':{lv:'eleve',l:'\xc9tat d\'urgence partiel'},'Centre-Nord':{lv:'modere',l:'Surveillance renforc\xe9e'},'Centre-Est':{lv:'eleve',l:'\xc9tat d\'urgence partiel'},'Sud-Ouest':{lv:'eleve',l:'\xc9tat d\'urgence partiel'}}
-  var IDPS={'Sahel':363458,'Est':278621,'Nord':198344,'Centre-Nord':182190,'Boucle du Mouhoun':156830,'Hauts-Bassins':94012,'Centre':57890,'Centre-Est':49340,'Cascades':31205,'Centre-Ouest':26180,'Sud-Ouest':21440,'Centre-Sud':12850,'Plateau-Central':9820}
-  var SCCOL={critique:'b-red',eleve:'b-amber',modere:'b-gray'}
   var regList=Object.entries(regMap).sort(function(a,b){return b[1].total-a[1].total})
 
-  html += '<div class="subsection-label">Exposition par r\xe9gion - Risque cr\xe9dit crois\xe9 avec donn\xe9es SP/CONASUR</div>'
-  html += '<div class="table-card" style="margin-bottom:8px"><table><thead><tr><th>R\xe9gion</th><th>Dossiers</th><th>\xc9ligibles</th><th>Risque d\xe9faut</th><th>Score moy.</th><th>Statut s\xe9curitaire</th><th>PDI (SP/CONASUR)</th></tr></thead><tbody>'
+  html += '<div class="subsection-label">Exposition par r\xe9gion</div>'
+  html += '<div class="table-card" style="margin-bottom:20px"><table><thead><tr><th>R\xe9gion</th><th>Dossiers</th><th>\xc9ligibles</th><th>Risque d\xe9faut</th><th>Score moy.</th></tr></thead><tbody>'
   regList.forEach(function(e){
-    var r=e[0],d=e[1],secZ=SECU[r],scMoy=d.scores.length?Math.round(d.scores.reduce(function(a,b){return a+b},0)/d.scores.length):0,pRisk=d.total?Math.round(d.risk/d.total*100):0
-    var sb=secZ?'<span class="badge '+SCCOL[secZ.lv]+'">'+esc(secZ.l)+'</span>':'<span style="color:var(--muted)">-</span>'
-    var idp=IDPS[r]
-    html+='<tr><td><strong>'+esc(r)+'</strong></td><td style="font-family:\'DM Mono\',monospace">'+d.total+'</td><td><span class="badge b-green">'+d.elig+'</span></td><td><div class="score-row"><div class="score-bar"><div class="score-fill" style="width:'+pRisk+'%;background:var(--red)"></div></div><span class="score-num">'+d.risk+'</span></div></td><td style="font-family:\'DM Mono\',monospace;font-weight:700">'+scMoy+'</td><td>'+sb+'</td><td style="font-size:11px;color:var(--muted)">'+(idp?Number(idp).toLocaleString('fr-FR'):'-')+'</td></tr>'
+    var r=e[0],d=e[1],scMoy=d.scores.length?Math.round(d.scores.reduce(function(a,b){return a+b},0)/d.scores.length):0,pRisk=d.total?Math.round(d.risk/d.total*100):0
+    html+='<tr><td><strong>'+esc(r)+'</strong></td><td style="font-family:\'DM Mono\',monospace">'+d.total+'</td><td><span class="badge b-green">'+d.elig+'</span></td><td><div class="score-row"><div class="score-bar"><div class="score-fill" style="width:'+pRisk+'%;background:var(--red)"></div></div><span class="score-num">'+d.risk+'</span></div></td><td style="font-family:\'DM Mono\',monospace;font-weight:700">'+scMoy+'</td></tr>'
   })
   html += '</tbody></table></div>'
-  html += '<div style="font-size:10px;color:var(--muted);padding:6px 10px;margin-bottom:20px"><svg class=ico aria-hidden=true><use href=#i-clipboard></use></svg> Sources : D\xe9cret n&#176;2023-1027/TPMA/CAB (JO du Faso) &amp; SP/CONASUR, Rapport PDI D\xe9c. 2023.</div>'
 
   html += '<div class="subsection-label">Fen\xeatre de d\xe9caissement optimale par fili\xe8re</div>'
   html += '<div class="table-card"><table><thead><tr><th>Culture</th><th>D\xe9caissement optimal</th><th>Remboursement</th><th>Dur\xe9e</th><th>Taux recommand\xe9</th><th>Taux usure BCEAO</th><th>Niveau de risque</th></tr></thead><tbody>'
